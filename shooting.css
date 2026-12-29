@@ -1,0 +1,512 @@
+/* Shooting a 120 roll. The screen, meter and shutter share a single state. */
+nav{gap:clamp(14px,2.05vw,34px)}
+#shootRoll,#shootRoll:hover{min-height:36px;padding:0 17px;background:#f4f4f5;color:#121214;border-radius:23px;gap:8px;font-size:13px;white-space:nowrap}
+#shootRoll:hover{background:#ffd9bd}
+#shootRoll svg{width:17px;height:17px}
+.cinema #exhibit,.cinema #exhibit:hover,body.cinema[data-studio=white] #exhibit{background:#17181bee;border:1px solid #fff3;color:#f5f5f6;padding:0 14px}
+.cinema #exhibit:hover{background:#35363a}
+body.cinema[data-studio=white] #shootRoll{background:#151519;color:white}
+.stockname b{color:#ffc466;letter-spacing:1px}
+#focalPair,#renderModes{display:inline-flex;padding:3px;border:1px solid #fff2;border-radius:26px;background:#1b1b1f;gap:2px}
+#focalPair button,#renderModes button{height:32px;padding:0 11px;font-size:13px;font-weight:500;color:#c3c4ca;border-radius:20px;white-space:nowrap}
+#renderModes button{height:33px;padding:0 14px}
+:is(#focalPair,#renderModes) button[aria-pressed=true]{background:#f4f4f5;color:#101012}
+#focalPair button:hover,#renderModes button:hover{color:#f38854}
+#focalPair button[aria-pressed=true]:hover,#renderModes button[aria-pressed=true]:hover{color:#111}
+#fieldActions{display:flex;position:absolute;left:50%;transform:translateX(-50%);align-items:center;justify-content:center;gap:12px;bottom:22px;white-space:nowrap}
+#fieldActions #sceneButton{position:static;min-height:41px;transform:none;gap:9px}
+#fieldActions #sceneButton .down{width:13px;height:13px;transform:rotate(-90deg);color:#afafb6}
+#fieldActions #sceneButton:active{transform:translateY(1px)}
+#sceneLoading{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#bfbfc7;letter-spacing:1px;background:radial-gradient(#1e1f20,#080809)}
+#studio.viewing{background:radial-gradient(ellipse 69% 75% at 50% 43%,#232427 1%,#0e0e11 62%,#060608)}
+.viewing #square{overflow:hidden;border-radius:8px;box-shadow:0 0 0 3px #0b0b0b,0 -1px 0 4px #868587,0 0 0 5px #575757,0 0 0 9px #161718,0 1px 0 10px #2d2d2f,0 0 0 11px #0e0f10,0 10px 23px #0009}
+.viewing #square:after{position:absolute;inset:0;content:"";pointer-events:none;border-radius:inherit;box-shadow:inset 0 3px 7px #08090aa8,inset 0 0 1px 1px #0007}
+.viewing #screen{cursor:move}
+.shooting .shoot .row{min-height:21px;gap:8px}
+.shooting .shoot #note{position:static;transform:none;padding:0;box-shadow:none;border:0;font-size:13px;
+ text-align:left;line-height:1.5;background:none;color:#f3d4aa}
+.shooting .shoot #note.warn{color:#ff9d7d}
+.shooting #note:not([hidden])~#next{display:none}
+.shooting #review{white-space:nowrap;flex:none}
+@media(max-width:950px),(max-height:625px){.shooting .shoot #note{font-size:12px}}
+.shooting #studio{min-height:600px}
+.shooting :is(#atlas,#multiple,#trip){display:none}
+.shooting aside{padding:24px clamp(26px,2.7vw,48px)}
+.shooting #panel{gap:clamp(17px,2.7vh,33px)}
+.shooting :is(.film,.lens){padding-bottom:clamp(16px,2.5vh,30px)}
+.shooting #lensName{font-size:25px;white-space:nowrap}
+.shooting #lensName span{font-size:16px;margin-left:4px}
+.shooting .frames{margin:13px 0 7px}
+.shooting .focusline{margin-top:clamp(12px,2.7vh,26px)}
+.shooting .dials{margin-top:clamp(8px,1.55vh,19px)}
+#meter{border-bottom:1px solid var(--line);padding-bottom:clamp(15px,2.35vh,26px);font:13px/1.5 var(--mono)}
+.measured{display:flex;align-items:center;gap:10px}
+#reading{font-weight:500}
+#deviation{color:var(--tone);font:500 13px var(--mono);white-space:pre}
+#readout{font-size:12px;margin-top:9px}
+#advice{color:#e6e5e7;white-space:pre}
+#condition{color:#a5a5ad}
+.needleTrack{margin:11px 12px 0;position:relative}
+#meterRuler{display:flex;align-items:flex-start;justify-content:space-between}
+#meterRuler i{position:relative;font:10px/14px var(--mono);color:#a9a9b0;width:0;display:flex;justify-content:center;flex-direction:column;align-items:center;white-space:nowrap}
+#meterRuler i:before{content:"";height:5px;width:1px;background:#626267;margin:5px 0 4px}
+#meterRuler i:nth-child(4n+1):before{height:10px;margin-top:0;background:#acadb6}
+#meterRuler i:nth-child(13){color:white}
+#meterRuler i:nth-child(13):before{background:#f5f5f7}
+#needle{position:absolute;top:-3px;left:var(--pin);transform:translateX(-50%);background:var(--tone);width:4px;height:16px;border-radius:4px;box-shadow:0 0 9px #f890552c}
+#review{font-size:13px;color:#b6b6bd;border-bottom:1px solid #55555b}
+#review:hover{color:white}
+#controls #fire.waiting{background:#3d2b24;color:#e8a88d;border-color:#79503e}
+#controls #fire.waiting:hover{background:#4b342a}
+.shooting #controls button{height:clamp(58px,7.7vh,82px)}
+#darkroom{max-width:538px}
+#darkroom .lightChoice{margin:9px 0 16px}
+#fieldTime{color:#d2d2d6;font-size:13px}
+#nextLight{color:#ffb38f;width:auto;font-size:13px}
+#darkroom .samples canvas{max-height:clamp(72px,15dvh,135px);width:100%}
+#sourceHelp{min-height:49px}
+@media (min-width:801px) and (max-height:810px){
+ .shooting #panel{gap:16px}
+ .shooting aside{padding-block:16px}
+ .shooting :is(.lens,.film,#meter){padding-bottom:15px}
+ .shooting .frames{margin:10px 0 6px}
+ .shooting #controls{margin-top:12px}
+ .shooting .focusline{margin-top:11px}
+ .shooting .dials{margin-top:6px}
+ .shooting .adjust{margin-top:6px}
+ .shooting #number{font-size:38px}
+ .shooting .ruler{margin-top:7px}
+ #fieldActions{bottom:15px}
+ #finder{inset:86px 15px 78px}
+}
+@media(min-width:801px) and (max-width:1090px){
+ .brand .micro{display:none}
+ .shooting .tabs{left:4%;transform:none}
+ .shooting #fieldActions{gap:6px}
+ .shooting #fieldActions #sceneButton{padding:0 12px;gap:5px}
+ .shooting #renderModes button{padding:0 11px}
+ .shooting .tools{right:2%}
+ .shooting #finder{inset-inline:15px}
+}
+
+@media(max-width:800px){
+ body.cinema nav{gap:6px}
+ #shootRoll{min-height:33px;padding-inline:10px}
+ .cinema #shootRoll span{display:inline}
+ .cinema #shootRoll svg{display:none}
+ body.cinema #exhibit{padding:0 10px}
+ .cinema #atlas{display:none}
+ .cinema #partAction{padding:0 10px}
+ body:not(.cinema) #shootRoll{min-height:33px;width:33px;padding:0}
+ body:not(.cinema) nav{gap:15px}
+ body:not(.cinema) #atlas{display:none}
+ .shooting #studio{min-height:0;height:auto}
+ .shooting #finder{inset:57px 18px 54px}
+ .shooting .tabs{top:9px}
+ .shooting #loupe{top:10px}
+ #fieldActions{bottom:7px;gap:8px}
+ #fieldActions #sceneButton{padding:0 11px;gap:6px;min-height:35px}
+ #fieldActions #sceneButton svg{width:14px;height:15px}
+ .shooting #renderModes button{height:28px;padding-inline:11px;font-size:12px}
+ .shooting .tools{right:3%;bottom:8px}
+ .shooting #zooms{border:0;background:none}
+ .shooting #reset{width:28px}
+ .shooting #reset:before{display:none}
+ .shooting aside{padding:11px max(5%,14px) max(10px,env(safe-area-inset-bottom))}
+ .shooting #panel{gap:11px}
+ .shooting .film{align-items:stretch;padding:0;border:0}
+ .shooting #number{font:500 17px var(--mono);letter-spacing:0}
+ .shooting .counter{gap:5px}
+ .shooting .frames{margin:0}
+ .shooting .frames i{height:4px}
+ .shooting .film .mode{display:none}
+ .shooting .lens{border:0;padding:0}
+ .shooting .lens .micro{display:none}
+ .shooting #lensName{font-size:19px;margin:0}
+ .shooting #lensName span{font-size:14px}
+ #focalPair button{height:25px;padding-inline:11px;font-size:12px}
+ .shooting .focusline{margin-top:5px}
+ .shooting label,.shooting #next,.shooting #review{font-size:13px}
+ .shooting #distance{font-size:14px}
+ .shooting .ruler{margin-top:2px;height:8px}
+ .shooting #focus{height:27px}
+ .shooting .ends{display:none}
+ .shooting .dials{margin-top:-1px}
+ .shooting .adjust{margin-top:3px}
+ .shooting .adjust button,.shooting select{height:37px}
+ .shooting #meter{border:0;padding:0}
+ .shooting #meter,.shooting #deviation{font-size:12px}
+ .shooting .needleTrack{margin-top:6px}
+ #meterRuler i:before{margin-bottom:0}
+ .shooting #readout{margin-top:2px;font-size:11px}
+ .shooting #controls{margin-top:6px}
+ .shooting #controls button{height:53px;font-size:13px;gap:2px}
+ .shooting #controls svg{height:19px}
+ body.shooting{background:#101012}
+ #darkroom .samples{gap:6px}
+ #darkroom .samples button{font-size:12px}
+}
+@media(max-width:458px){
+ .cinema #shootRoll{font-size:12px}
+ .cinema header{padding-inline:3.8%}
+ .cinema .brand h1{font-size:19px}
+ body:not(.cinema) nav{gap:12px}
+ .cinema #partAction{padding:0 8px;font-size:11px}
+ .cinema .brandmark{display:none}
+}
+@media(max-width:410px){
+ #fieldActions{left:4%;transform:none}
+ .shooting .filmtype{font-size:10px}
+ .shooting .stockname{letter-spacing:.7px}
+ .cinema nav{gap:4px}
+ body.cinema #exhibit{padding:0 8px}
+ body:not(.cinema) header{padding-inline:4%}
+ body:not(.cinema) .brand h1{font-size:21px}
+}
+@media(max-width:370px){
+ .cinema #exhibit span,body:not(.cinema) .brandmark,#fieldActions #sceneButton>svg:first-child{display:none}
+ .cinema #exhibit svg{display:block}
+ body.cinema #exhibit{min-width:32px;width:32px;padding:0}
+ .shooting .stockname{font-size:9px;letter-spacing:.25px}
+ .shooting #renderModes button{padding-inline:8px}
+ .shooting #fieldActions{gap:5px}
+ .shooting .filmtype{gap:4px}
+ .shooting .film>.row:first-child>div:first-child{gap:6px}
+ .shooting #next{font-size:12px}
+}
+@media(max-width:800px) and (max-height:729px){
+ .shooting header{height:44px}
+ .shooting #panel{gap:8px}
+ .shooting #finder{inset:49px 16px 50px}
+ .shooting .tabs{top:5px}
+ .shooting #loupe{top:8px}
+ .shooting #fieldActions{bottom:5px}
+ .shooting #controls button{height:48px}
+ .shooting #lensName{font-size:17px}
+ .shooting #lensName span{font-size:13px}
+ .shooting #controls{margin-top:4px}
+ .shooting aside{padding-block:8px}
+ .shooting .focusline{margin-top:2px}
+}
+
+/* Give the shutter its intrinsic height first. Browser chrome and safe
+   insets affect the remaining ground-glass area, never the release. */
+@media(max-width:800px){
+ .shooting{--head-height:55px}
+ .shooting header{height:var(--head-height)}
+ .shooting main{display:grid;min-height:0;height:calc(100svh - var(--head-height));grid-template: minmax(237px,1fr) auto / minmax(0,1fr)}
+ .shooting #panel{gap:9px}
+ .shooting .film{display:grid;grid-template-columns:auto 1fr auto;gap:12px}
+ .shooting .film>.row:first-child,.shooting .film>.row:first-child>div:first-child{display:contents}
+ .shooting .film .filmtype{display:none}
+ .shooting .film .stockname{grid-column:1;grid-row:1;white-space:nowrap}
+ .shooting .frames{grid-column:2;grid-row:1}
+ .shooting .counter{grid-column:3;grid-row:1}
+ .shooting .shoot .row{min-height:19px}
+ .shooting #controls{margin-top:5px}
+ .shooting aside{padding-top:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:800px) and (max-height:730px){
+ .shooting{--head-height:42px}
+ .shooting #panel{gap:7px}
+ .shooting aside{padding-block:7px max(8px,env(safe-area-inset-bottom))}
+ .shooting #controls button{flex-direction:row;gap:6px;height:42px}
+ .shooting .ruler{display:none}
+ .shooting #focus{height:24px;margin:0}
+ .shooting .adjust{margin-top:1px}
+ .shooting #finder{inset-block:47px}
+}
+@media(max-width:800px) and (max-height:620px){
+ .shooting #panel{gap:6px}
+ .shooting #studio .tabs button{padding:6px 11px}
+ .shooting #controls{margin-top:2px}
+ .shooting .adjust button,.shooting select{height:32px}
+ .shooting .focusline{margin-top:0}
+ .shooting #controls button{height:40px}
+ .shooting #studio .tools{display:none}
+}
+
+@media(max-width:410px){
+ .shooting #studio .tools{right:2.7%;left:auto}
+ .shooting #fieldActions{left:3.8%;gap:6px}
+ .shooting #fieldActions #sceneButton{padding-inline:9px;gap:4px}
+ .shooting #renderModes button{padding-inline:9px}
+ .shooting #studio #zooms{padding:0}
+}
+@media(max-width:370px){
+ .shooting #fieldActions #sceneButton{max-width:119px}
+ .shooting #fieldActions #sceneButton span{font-size:11px}
+}
+@media(max-width:800px) and (max-height:620px){
+ .shooting #panel .film .stockname{font-size:9px}
+ .shooting #number{font-size:14px}
+ .shooting #panel .film .frames{gap:2px}
+ .shooting aside{padding-top:4px}
+ .shooting .dials>div{display:flex;align-items:center;gap:6px}
+ .shooting .dials label{font-size:11px;flex:none;width:25px;letter-spacing:0;line-height:13px}
+ .shooting .dials{gap:9px}
+ .shooting .adjust button{width:22px}
+ .shooting .adjust select{font-size:14px;letter-spacing:-.55px}
+ .shooting .adjust{width:100%;min-width:0}
+ .shooting #focus{height:18px}
+}
+@media(min-width:801px) and (max-height:699px){
+ .shooting header{height:48px}
+ .shooting main{min-height:calc(100svh - 48px)}
+ .shooting aside{padding:12px 22px}
+ .shooting #panel{gap:12px}
+ .shooting #studio{min-height:490px}
+ .shooting .film{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+ .shooting .film>.row:first-child,.shooting .film>.row:first-child>div:first-child{display:contents}
+ .shooting .film .mode{display:none}
+ .shooting .film .stockname{grid-column:1;grid-row:1;align-self:center}
+ .shooting .filmtype{display:none}
+ .shooting #number{font-size:21px;letter-spacing:0}
+ .shooting .counter{grid-column:3;grid-row:1}
+ .shooting .film .frames{margin:0;grid-column:1/-1;grid-row:2}
+ .shooting #controls button{height:49px;flex-direction:row}
+ .shooting .film,.shooting .lens,.shooting #meter{padding-bottom:10px}
+ .shooting .focusline{margin-top:7px}
+ .shooting #lensName{font-size:22px}
+ .shooting .adjust button,.shooting select{height:36px}
+ .shooting .tabs{top:10px}
+ .shooting #loupe{top:16px}
+ .shooting #finder{inset:66px 16px}
+ .shooting #fieldActions{bottom:10px}
+}
+
+
+#gallery,#slide{width:min(1060px,94vw);max-height:92dvh;background:#111113;border-radius:21px}
+#gallery:has(figure:only-child),#gallery:not(:has(figure)){width:min(545px,94vw)}
+#gallery:has(figure:nth-child(2):last-child){width:min(915px,94vw)}
+#gallery #rolls{gap:17px 15px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#gallery #rolls:has(figure:only-child){grid-template-columns:minmax(0,min(455px,47dvh))}
+#gallery #rolls:has(figure:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,min(420px,48dvh)));justify-content:center}
+#gallery #rolls:has(figure:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#rolls figure{padding:10px 11px 6px;border-radius:4px;background:#070708;border:1px solid #ffffff18}
+#rolls figure button{display:block;cursor:zoom-in;width:100%;height:auto}
+#rolls figure img{width:100%;aspect-ratio:1;display:block;border-radius:2px}
+#rolls figure div{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#b2b3bb}
+#rolls figure .edge{letter-spacing:1px;font:11px/1.1 var(--mono);color:#c4a576;margin-bottom:10px}
+#rolls figure .edge b{color:#e1b770;font-weight:500}
+#rolls figcaption{font-size:11px;letter-spacing:-.25px}
+#gallery #sheets button{margin:0;white-space:nowrap}
+#rollSelect{width:auto;font-size:13px;color:#c5c5cc;appearance:auto;padding:0 7px}
+.albumFoot{gap:14px}
+.albumFoot p{font-size:13px;color:#a5a5ab}
+#anotherRoll{border-radius:30px;min-height:42px;width:max-content;flex:none;padding:0 18px;background:white;color:#151516}
+#slide{width:min(83dvh,96vw);max-height:96dvh;padding:15px 24px;background:#0c0c0d}
+#projector{width:min(100%,100dvh - 226px);margin:9px auto;overflow:auto;aspect-ratio:1;scrollbar-width:thin;overscroll-behavior:contain}
+#slideImage,#positive{width:100%;height:auto;display:block;cursor:zoom-in}
+#slideImage.large{width:215%;cursor:zoom-out}
+#slideImage.large img{cursor:zoom-out}
+#slideTitle,#slideNum{color:#eeca8f;letter-spacing:.5px;font-size:13px}
+#shotData{font:14px var(--mono)}
+#shotMeter{font:12px/1.6 var(--mono);color:#b8b7be;margin:3px 0}
+#saveSlide{white-space:nowrap}
+#slideInfo{margin-top:14px;gap:8px}
+#slideNav{border-top:1px solid #fff2;padding-top:9px;margin-top:10px}
+#slideNav button{min-width:85px;height:38px;font-size:13px}
+#forwardOne svg{transform:rotate(180deg)}
+#slideNav svg{width:15px}
+.albumTop{margin:12px 0}
+
+@media(max-width:900px){
+ #gallery #rolls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+@media(max-width:695px){
+ #gallery{padding:17px 14px}
+ #gallery #rolls,#gallery #rolls:has(figure:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rolls figure{padding:8px 7px 3px}
+ #rolls figure .edge{font-size:10px;letter-spacing:0;margin-bottom:6px}
+ #rolls figure div,#rolls figure a{font-size:11px}
+ #rolls figcaption{font-size:10px;margin-top:6px;line-height:1.35;word-break:keep-all}
+ #slide{padding:15px}
+ #slide #projector{width:100%}
+ #shotData{font-size:12px}
+ #shotMeter{font-size:11px}
+ .albumFoot p{font-size:11px}
+ #gallery #sheets{gap:5px}
+ #gallery #sheets button{padding:0 9px;font-size:12px}
+ #gallery #rollSelect{min-width:75px;font-size:12px;padding:0 2px}
+}
+#spot{position:absolute;width:6.4%;aspect-ratio:1;border:1.5px solid white;box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0009,0 2px 4px #0004;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#spot:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:3px;height:3px;background:white;box-shadow:0 0 0 1px #0008}
+#meterMode{font:500 13px/1.5 -apple-system,"PingFang SC",sans-serif;gap:7px}
+#meterMode:before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at center,transparent 0 2px,currentColor 2px 3px,transparent 3px 100%);box-shadow:0 0 0 1px currentColor}
+#meterMode[aria-pressed=true]{color:#ffc187}
+#meterMode[aria-pressed=true]:before{background:radial-gradient(circle,currentColor 0 2px,transparent 2.5px)}
+#meterMode:disabled{opacity:1}
+@media(max-width:380px){#meterMode{font-size:12px}#meterMode:before{display:none}#readout>*{font-size:10px}}
+
+/* Keep a finished 6 x 6 roll on one light table on a laptop. */
+#rolls .atDistance{color:#979797;letter-spacing:0}
+#rolls figure{container-type:inline-size}
+@container(max-width:170px){
+ #rolls .atDistance{display:none}
+}
+@media(min-width:901px){
+ #gallery:has(figure:nth-child(5)){width:min(1110px,95vw);padding:20px 24px}
+ #gallery:has(figure:nth-child(5)) #rolls{margin:14px auto 18px;gap:11px}
+ #gallery:has(figure:nth-child(9)){--frames:4;--side:clamp(154px,calc((91dvh - 302px)/3),284px);
+   width:min(95vw,calc((var(--side) + 14px)*var(--frames) + 38px));max-height:95dvh}
+ #gallery:has(figure:nth-child(9)) #rolls{grid-template-columns:repeat(var(--frames),minmax(0,1fr))}
+ #gallery:has(figure:nth-child(9)) figure{padding:8px}
+ #gallery:has(figure:nth-child(9)) figure .edge{margin-bottom:7px}
+ #gallery:has(figure:nth-child(9)) figure>div:not(.edge),#gallery:has(figure:nth-child(9)) figcaption{display:none}
+ #gallery:has(figure:nth-child(9)) .albumTop{margin:8px 0}
+ #gallery:has(figure:nth-child(9)) .albumFoot p{margin:0}
+ #gallery:has(figure:nth-child(9)) button img:hover{outline:1px solid #ffddad;outline-offset:1px}
+}
+@media(min-width:1050px) and (min-aspect-ratio:8/5),(min-width:1280px) and (max-height:890px){
+ #gallery:has(figure:nth-child(9)){--frames:6;--side:clamp(145px,calc((91dvh - 264px)/2),270px)}
+}
+@media(max-width:900px){
+ #gallery .albumFoot{position:sticky;bottom:-1px;z-index:2;background:#111113f5;padding:8px 0 0}
+ #gallery #rolls{margin:14px 0}
+}
+@media(min-width:696px) and (max-width:900px) and (min-height:890px){
+ #gallery:has(figure:nth-child(9)) figure{padding:6px}
+ #gallery:has(figure:nth-child(9)) figure>div:not(.edge),#gallery:has(figure:nth-child(9)) figcaption{display:none}
+ #gallery:has(figure:nth-child(9)) #rolls{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Short screens still have the film counter, manual dials and meter in view. */
+@media (min-width:555px) and (max-height:575px) and (orientation:landscape){
+ .shooting{--head-height:40px;--rim:clamp(9px,1.8vw,23px)}
+ .shooting header{height:var(--head-height);padding-inline:max(var(--rim),env(safe-area-inset-left)) max(var(--rim),env(safe-area-inset-right))}
+ .shooting .brand .micro,.shooting :is(#help,.filmtype,.mode,.ends,.lens .micro,.ruler){display:none}
+ .shooting h1{font-size:21px}
+ .shooting .brandmark{height:24px}
+ .shooting nav button{min-height:34px}
+ .shooting main{display:grid;height:calc(100svh - var(--head-height));min-height:0;
+   grid-template:minmax(0,1fr) / minmax(0,1fr) clamp(290px,42vw,415px);
+   padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ .shooting #studio{min-height:0;height:auto}
+ .shooting #studio .tabs{left:var(--rim);transform:none;padding:2px;top:5px}
+ .shooting #studio .tabs button{font-size:12px;padding:6px 10px}
+ .shooting #studio #loupe{font-size:12px;top:4px;right:var(--rim)}
+ .shooting #studio #finder{inset:43px 12px calc(47px + env(safe-area-inset-bottom))}
+ .shooting #studio .tools{inset:auto auto calc(5px + env(safe-area-inset-bottom)) var(--rim)}
+ .shooting #studio #fieldActions{bottom:calc(5px + env(safe-area-inset-bottom));left:50%;gap:7px;transform:translateX(-50%)}
+ .shooting #studio #sceneButton{min-height:32px;gap:4px;padding-inline:9px;font-size:12px}
+ .shooting #studio #sceneButton>svg:first-child{display:none}
+ .shooting :is(#renderModes,#focalPair) button{font-size:12px;height:25px;padding:0 9px}
+ .shooting aside{border-left:1px solid var(--line);border-top:0;padding:7px var(--rim) max(7px,env(safe-area-inset-bottom))}
+ .shooting #panel{gap:clamp(6px,2vh,15px)}
+ .shooting .film,.shooting .lens,.shooting #meter{padding:0;border:none}
+ .shooting .film{display:grid;grid-template-columns:auto 1fr auto;gap:10px}
+ .shooting .film>.row:first-child,.shooting .film>.row:first-child>div:first-child{display:contents}
+ .shooting .film .stockname{font-size:10px;white-space:nowrap;align-self:center;grid-column:1;grid-row:1}
+ .shooting .film .frames{align-self:center;grid-column:2;grid-row:1;margin:0;gap:3px}
+ .shooting .film .frames i{height:4px}
+ .shooting .film .counter{grid-column:3;grid-row:1}
+ .shooting #number{font:17px var(--mono)}
+ .shooting #lensName{font-size:19px;margin:0}
+ .shooting #lensName span{font-size:13px}
+ .shooting .focusline{margin-top:4px}
+ .shooting #focus{height:25px;margin:0}
+ .shooting .dials{margin-top:1px}
+ .shooting .adjust{margin-top:2px}
+ .shooting .adjust button,.shooting select{height:36px}
+ .shooting :is(label,#distance,#meter,#deviation,#next,#review){font-size:12px}
+ .shooting .needleTrack{margin:5px 11px 0}
+ .shooting #meterRuler i:before{margin-bottom:1px}
+ .shooting #readout{font-size:11px;margin-top:1px}
+ .shooting #controls{margin-top:3px}
+ .shooting #controls button{height:clamp(39px,10dvh,49px);font-size:13px;flex-direction:row;gap:6px}
+ .shooting #controls svg{height:18px;width:18px}
+}
+@media (min-width:555px) and (max-height:390px) and (orientation:landscape){
+ .shooting #panel{gap:5px}
+ .shooting .dials>div{display:flex;align-items:center;gap:5px}
+ .shooting .dials label{font-size:11px;flex:none;width:25px;letter-spacing:0;line-height:13px}
+ .shooting .dials{gap:9px}
+ .shooting .adjust button{width:22px}
+ .shooting .adjust select{font-size:14px;letter-spacing:-.55px}
+ .shooting .dials .adjust{width:100%;min-width:0;margin:0}
+ .shooting #focus{height:20px}
+ .shooting .focusline{margin-top:0}
+ .shooting #controls{margin-top:2px}
+ .shooting aside{padding-block:3px max(4px,env(safe-area-inset-bottom))}
+}
+@media (max-width:784px) and (max-height:575px) and (orientation:landscape){
+ .shooting #studio .tools{display:none}
+}
+@media (min-width:555px) and (max-height:345px) and (orientation:landscape){
+ .shooting{--head-height:33px}
+ .shooting #panel{gap:4px}
+ .shooting .adjust button,.shooting select{height:30px}
+ .shooting #controls button{height:33px}
+ .shooting #lensName{font-size:16px}
+ .shooting .film .stockname{letter-spacing:.05em}
+ .shooting aside{padding-inline:10px}
+ .shooting .measured{gap:5px}
+ .shooting #meterMode{font-size:11px}
+}
+
+/* Compact phones and portrait tablets give priority to the square screen. */
+@media(max-width:550px) and (max-height:735px){
+ .shooting .lens{display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:center}
+ .shooting .lens>.row:first-child,.shooting .dials{grid-column:1/-1}
+ .shooting .lens .focusline{display:contents}
+ .shooting #correction,.shooting .ruler{display:none}
+ .shooting .lens .focusline label{grid-row:2;grid-column:1}
+ .shooting #focus{width:100%;margin:0;grid-column:2;grid-row:2}
+ .shooting #distance{grid-column:3;grid-row:2;min-width:49px;font-size:12px}
+ .shooting .dials>div{display:flex;align-items:center;gap:5px}
+ .shooting .dials label{font-size:11px;flex:none;width:25px;line-height:13px}
+ .shooting .adjust{width:100%;min-width:0}
+ .shooting .adjust button{width:22px}
+ .shooting .adjust select{font-size:14px}
+}
+@media(min-width:640px) and (max-width:1100px) and (min-height:920px) and (orientation:portrait){
+ .shooting header{height:64px}
+ .shooting main{min-height:0;height:calc(100svh - 64px);display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr)}
+ .shooting #studio{height:auto;min-height:0}
+ .shooting #studio #finder{inset:80px 26px}
+ .shooting .tabs{top:18px;left:50%;transform:translateX(-50%)}
+ .shooting #loupe{top:24px;right:5%}
+ .shooting #fieldActions{bottom:18px}
+ .shooting .tools{bottom:17px}
+ .shooting #help{display:none}
+ .shooting aside{border-left:none;border-top:1px solid var(--line);padding:16px 4vw max(22px,env(safe-area-inset-bottom))}
+ .shooting #panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 5vw;max-width:940px}
+ .shooting .film{display:grid;grid-template-columns:auto 1fr auto;grid-column:1/-1;gap:20px;align-items:center;padding:0;border:0}
+ .shooting .film>.row:first-child,.shooting .film>.row:first-child>div:first-child{display:contents}
+ .shooting .film .mode,.shooting .filmtype,.shooting .lens .micro{display:none}
+ .shooting .film .stockname{grid-row:1;grid-column:1}
+ .shooting .film .frames{grid-row:1;grid-column:2;margin:0}
+ .shooting .film .counter{grid-row:1;grid-column:3}
+ .shooting #number{font:20px var(--mono)}
+ .shooting .lens{grid-row:2/4;padding-bottom:0;border:0;align-self:center}
+ .shooting .focusline{margin-top:11px}
+ .shooting .ends{display:none}
+ .shooting #meter{align-self:end;padding-bottom:0;border:none}
+ .shooting #lensName{font-size:20px;margin:0}
+ .shooting .dials{margin-top:9px}
+ .shooting #controls{margin-top:8px}
+ .shooting #controls button{height:62px}
+}
+
+body.preparing{cursor:progress}
+body.preparing #studio #loading{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;
+ color:#f0f0ef;font:500 14px -apple-system,"PingFang SC",sans-serif;background:#101010c4;pointer-events:auto}
+body.preparing header,body.preparing aside{pointer-events:none}
+body.preparing #loading:before{content:"";height:24px;width:24px;border:2px solid #fff5;
+ border-top-color:white;border-radius:50%;animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){body.preparing #loading:before{animation:none}}
+
+#guide{border-radius:19px}
+#guide h3{color:#ffca85;margin-top:15px;font-size:16px}
+#guide strong{font-weight:500;color:#f4e2ca}
+#guide details{border-top:1px solid var(--line);padding-block:2px}
+#guide details:first-of-type{margin-top:19px}
+#guide summary{padding:11px 0;cursor:pointer;font-weight:500;font-size:14px;list-style:none}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary:after{content:"+";float:right;color:#9e9fa4}
+#guide details[open] summary:after{content:"−"}
+#guide details p{margin-top:0}
+#guide a{margin:10px 18px 0 0}
+

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ec">
+<title>实机采集清单 · Mamiya C3</title>
+<style>
+:root{color-scheme:light;--paper:#f8f5ec;--ink:#1f1d19;--muted:#625f57;--rule:#c9c4b7;--red:#b6341d;--mono:"SFMono-Regular",Menlo,Consolas,monospace;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.28em;text-decoration-color:var(--red)}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px var(--mono);fill:var(--red);stroke:none}
+p,h1,h2,h3,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent;border-radius:0}
+button,select,label:has(input[type="checkbox"]){cursor:pointer;touch-action:manipulation}
+button{border:0;padding:0;font-size:14px;min-height:44px}
+button:hover,a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{width:min(92%,932px);margin:auto}
+.tools{position:sticky;top:0;z-index:4;background:var(--paper);padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--rule)}
+.toolbar,.mast,.sec-head,.footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.toolbar{height:56px}
+.toolbar>*{white-space:nowrap}
+.toolbar a{margin-right:auto;font-size:14px}
+.toolbar output{font:13px var(--mono);color:var(--red);font-weight:600}
+.track{height:2px;background:transparent;position:absolute;bottom:-1px;left:0;width:100%}
+#bar{width:0;height:100%;background:var(--red);transition:width .25s}
+#save-note{font-size:13px;color:var(--muted);margin-top:16px}
+.page{padding:38px 0}
+.page+.page{border-top:1px solid var(--ink)}
+.mast,.kicker,.small-code{font:12px/1.55 var(--mono);letter-spacing:.10em}
+.mast{padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:600}
+.kicker,.index,.num,.note strong,.small-code{color:var(--red)}
+.hero{display:grid;grid-template-columns:1fr 236px;align-items:center;gap:1rem;padding:22px 0 24px}
+h1{font:700 clamp(32px,6.1vw,58px)/1.25 var(--serif);letter-spacing:.025em;margin:.15em 0 .28em}
+.hero p{max-width:34em}
+p,.caption{font-size:15px;color:var(--muted)}
+.hero .lead{color:var(--ink);font-weight:600;font-size:17px;margin-bottom:.5rem}
+.hero figure{width:100%;justify-self:center}
+.note{padding:12px 0;border-top:1px solid var(--red);border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink);line-height:1.8}
+.section{margin-top:30px;break-inside:avoid}
+.sec-head{justify-content:flex-start;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.index{font:600 13px var(--mono)}
+h2{font-size:22px;line-height:1.45;letter-spacing:.01em}
+.sec-head .caption{font-size:13px;margin-left:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-top:12px}
+.shot{display:grid;grid-template-columns:23px 25px 1fr;align-items:center;gap:8px;border-top:1px solid var(--rule);padding:11px 0;min-height:52px;font-size:15px;line-height:1.6;break-inside:avoid}
+.num{font:13px var(--mono)}
+.shot strong{margin-right:.6em;font-weight:600}
+.shot input{margin:0;appearance:none;-webkit-appearance:none;border:1.35px solid var(--ink);width:20px;height:20px;display:grid;place-content:center}
+.shot input:checked{background:var(--red);border-color:var(--red)}
+.shot input:checked:after{content:"";width:10px;height:5px;border-bottom:2px solid white;border-left:2px solid white;transform:translateY(-1px) rotate(-45deg)}
+.shot:has(:checked)>span:last-child{color:var(--muted)}
+.lens-head{display:flex;align-items:baseline;justify-content:space-between;padding:9px 0;border-top:1.5px solid var(--ink);font:600 19px var(--mono)}
+.lens-head small{font-size:12px;font-weight:400;letter-spacing:.08em}
+.video{border-top:0;align-items:start;padding:5px 0 0}
+.video input{margin-top:3px}.video strong{margin-right:0}
+.video .num{line-height:27px}
+.video span:last-child{line-height:1.85}
+.tip{font-size:14px;margin-top:10px}
+.measure{display:grid;grid-template-columns:40% 1fr;gap:30px;align-items:center;margin:16px 0}
+.fields{display:grid;gap:0}
+.field{display:grid;grid-template-columns:20px 1fr 72px 27px;gap:8px;align-items:center;border-top:1px solid var(--rule);font-size:15px;padding:6px 0}
+.field input,.field select,.bodylens select,.notes input{border:none;border-bottom:1px solid var(--muted);padding:2px 3px;width:100%;font-size:16px;min-height:32px}
+.field input{text-align:right;font-family:var(--mono);color:var(--red)}
+.unit{font:13px var(--mono);color:var(--muted)}
+.bodylens{display:flex;align-items:center;gap:12px;font-size:15px}
+.bodylens select{width:150px;color:var(--red)}
+.fig-caption{font-size:12px;text-align:center;color:var(--muted)}
+.optional{margin-top:14px}
+.scan{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;margin-top:10px}
+.scan .shot{min-height:42px;padding:9px 0}
+.scan .shot:last-child{border-bottom:1px solid var(--rule)}
+.delivery{margin-top:12px}
+.delivery p{margin:8px 0;color:var(--ink)}
+code{font:13px var(--mono);overflow-wrap:anywhere}
+.notes{display:flex;align-items:center;gap:15px;white-space:nowrap;margin:14px 0}
+.footer{margin-top:26px;align-items:baseline;border-top:1px solid var(--ink);padding-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:12px 22px;justify-content:flex-start}
+.footer span{margin-right:auto}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+#download{padding:8px 16px;background:var(--ink);color:var(--paper)}
+#download:hover{background:var(--red)}
+#feedback{font-size:14px}
+@media screen and (max-width:820px){
+.grid{gap:0 18px}.shot{font-size:14px;grid-template-columns:22px 21px 1fr;gap:6px}.measure{gap:15px;grid-template-columns:36% 1fr}.hero{grid-template-columns:1fr 180px}
+}
+@media screen and (max-width:680px){
+.wrap{width:calc(100% - 40px)}
+.tools .wrap{width:calc(100% - 32px)}
+.toolbar{height:49px;gap:12px}
+.toolbar a,button,#save-note{font-size:13px}
+.page{padding:24px 0}
+.mast{font-size:11px;letter-spacing:.055em}
+.hero{grid-template-columns:1fr 94px;gap:5px;padding:24px 0 17px}
+.hero section{display:contents}
+.hero .kicker,h1,.hero .lead{grid-column:1}
+.hero .lead{font-size:14px;margin:0;white-space:nowrap}
+.hero .kicker{font-size:11px}
+.hero figure{grid-column:2;grid-row:1/4;width:111%;margin-right:-6px}
+.hero p:last-child{grid-column:1/-1;margin-top:12px}
+h1{font-size:clamp(26px,7.55vw,38px);margin:.05em 0}
+h2{font-size:20px}
+.section{margin-top:24px}
+.sec-head{gap:7px}
+.sec-head .caption{width:100%;margin:0}
+.grid,.measure,.scan{grid-template-columns:1fr}
+.grid.lenses{row-gap:16px}
+.shot{font-size:15px;grid-template-columns:24px 22px 1fr;gap:8px;min-height:52px}
+.measure figure{max-width:310px;justify-self:center;width:100%}
+.field{font-size:14px;grid-template-columns:15px 1fr 56px 22px;gap:6px}
+.scan{gap:6px}
+.scan svg{width:175px;justify-self:center}
+.scan .shot{min-height:48px}
+.footer span{width:100%}
+.footer{font-size:12px;gap:8px 12px}
+.notes{display:block;font-size:14px}.notes input{display:block}
+}
+@media screen and (max-width:370px){
+.wrap{width:calc(100% - 30px)}.hero{grid-template-columns:1fr 75px}.hero .lead{font-size:12px}.mast{font-size:10px}.toolbar a,.toolbar button,.toolbar output{font-size:12px}
+}
+@page{size:A4 portrait;margin:13mm 15mm}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:white;font:10pt/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
+.tools,.actions,#save-note,.noprint{display:none!important}
+.wrap{width:100%;max-width:none}
+.page{padding:0}
+.page+.page{break-before:page;border:none}
+.hero{grid-template-columns:1fr 42mm;gap:6mm;padding:4mm 0}
+.hero .lead{font-size:11pt}
+h1{font-size:28pt}
+h2{font-size:14pt}
+p,.shot,.tip,.bodylens,.field,.fig-caption,.note,.sec-head .caption{font-size:9.5pt}
+.num,.index,.small-code,code,.mast,.kicker,.lens-head small,.unit,.footer{font-size:8.5pt}
+.note{padding:2.3mm 0}
+.section{margin-top:5mm}
+.sec-head{margin-bottom:1.5mm}
+.grid{gap:0 6mm;margin-top:2mm}
+.shot{grid-template-columns:4mm 5mm 1fr;gap:2mm;padding:2.5mm 0;min-height:11mm;line-height:1.45}
+.shot input{width:4mm;height:4mm}
+.shot input:checked{background:none;border-color:black}
+.shot input:checked:after{border-color:black;width:2.4mm;height:1.2mm}
+.shot:has(:checked)>span:last-child{color:var(--ink)}
+.lens-head{font-size:12pt;padding:2mm 0}
+.video .num{line-height:1.9}
+.measure{margin:3mm 0;gap:5mm}
+.field{padding:1.3mm 0}
+.field input,.bodylens select,.notes input{font-size:10pt;min-height:6mm;border-radius:0;appearance:none}
+.scan{grid-template-columns:42mm 1fr;gap:5mm}
+.scan .shot{min-height:10mm;padding:2mm 0}
+.delivery p{margin:1.5mm 0}
+.notes{margin:3mm 0}
+.footer{margin-top:6mm;padding-top:2mm}.notes input::placeholder{color:transparent}
+}
+</style>
+</head>
+<body>
+<div class="tools">
+  <div class="wrap toolbar">
+    <output id="progress" aria-live="polite">首轮 00 / 15</output>
+    <a href="#dimensions">量尺寸</a>
+    <button type="button" id="export">导出记录</button>
+    <button type="button" id="print">打印</button>
+  </div>
+  <div class="track"><div id="bar"></div></div>
+</div>
+<main class="wrap">
+<p id="save-note" role="status">勾选与尺寸保存在当前浏览器。换设备前请导出记录。</p>
+<noscript><p>请用浏览器打开并启用 JavaScript 以保存进度，也可以打印填写。</p></noscript>
+<article class="page">
+  <div class="mast"><span>MAMIYA C3 &nbsp; / &nbsp; 6 × 6</span><span>01 &nbsp; 影像采集</span></div>
+  <header class="hero">
+    <section>
+      <div class="kicker">80 mm ƒ/2.8 &nbsp; + &nbsp; 105 mm ƒ/3.5</div>
+      <h1>实机采集清单</h1>
+      <p class="lead">14 张照片、1 段视频和 6 项尺寸。</p>
+      <p>把 C3 放稳，用窗边柔光和浅灰哑光背景。iPhone 选 1× 主摄，关闭闪光灯。正视图让手机与被拍面平行，四周留一点空白。放大检查刻字是否清晰。</p>
+    </section>
+    <figure>
+    <svg role="img" aria-label="双反相机正面线稿，含上下两枚镜头和两侧调焦旋钮" viewBox="0 0 224 196" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <g id="glass"><circle r="25"/><circle r="22.4" stroke-width=".85"/><circle r="19" stroke-width=".7"/><circle r="15.3" fill="currentColor"/><circle r="12.6" stroke="#f8f5ec" stroke-width=".6"/><path d="M -9 0 A9 9 0 0 1 0 -9" stroke="#f8f5ec" stroke-width="1.6"/><circle r="2.5" cx="5.5" cy="5" fill="#f8f5ec" stroke="none"/></g>
+        <g id="dial"><path d="M0 0H6V22H0ZM-19 -5H0V27H-19Q-23 11 -19 -5Z"/><path d="M-18 -1H-3M-19 3H-3M-19 7H-3M-19 11H-3M-19 15H-3M-19 19H-3M-18 23H-3" stroke-width=".9"/></g>
+      </defs>
+      <path d="M70 32V18L77 13H147L154 18V32M70 19H154M72 25H152M79 13V9H145V13M61 47V36L69 32H155L163 36V47M63 38H161"/>
+      <rect x="56" y="44" width="112" height="135" rx="5"/>
+      <path d="M64 46V173H160V46M65 155H160M69 173V184H83V179M141 179V184H155V173M56 62H50V48H56M168 62H174V48H168"/>
+      <rect x="72" y="46" width="80" height="105" rx="2" fill="#f8f5ec"/>
+      <path d="M77 149V50H147V149M71 86H61V92H71M153 102H162V95H153M77 113H87L91 117M148 118H140M138 109L145 105L146 110L139 114M82 131L72 136V141L87 139"/>
+      <use href="#glass" x="112" y="73"/><use href="#glass" x="112" y="124"/>
+      <path d="M82 119A31 31 0 0 1 92 101M132 101A31 31 0 0 1 143 124M82 119L77 118M143 124H149"/>
+      <use href="#dial" x="50" y="148"/><use href="#dial" transform="translate(174 148) scale(-1 1)"/>
+      <path d="M91 161H133M98 166H126"/>
+      <g stroke="#b6341d" stroke-width="1"><path d="M20 34V19H35M189 19H204V34M20 164V179H35M189 179H204V164"/></g>
+    </svg>
+    </figure>
+  </header>
+  <p class="note"><strong>先保护真机　</strong>有胶卷或不确定时，保持后背关闭，跳过过片、上弦与释放。无需拆解、强行换镜或扳动卡滞零件。不要摸镜片、贴胶带或喷消光粉。</p>
+  <section class="section">
+    <div class="sec-head"><span class="index">01</span><h2>机身与取景器</h2><span class="caption">8 张 · 保留当前安装的镜组</span></div>
+    <p>前六张保持取景罩合拢、皮腔收回。拍正面和侧面时，在机旁放一把毫米尺，让刻度与被测面在同一平面，别挡住零件。</p>
+    <div class="grid">
+      <label class="shot"><input type="checkbox" id="p01"><span class="num">01</span><span><strong>正面</strong>双镜头、前板边缘与铭牌</span></label>
+      <label class="shot"><input type="checkbox" id="p02"><span class="num">02</span><span><strong>背面</strong>后背锁扣、红窗盖与铰链</span></label>
+      <label class="shot"><input type="checkbox" id="p03"><span class="num">03</span><span><strong>摇柄侧</strong>计数窗、过片摇柄与选择钮</span></label>
+      <label class="shot"><input type="checkbox" id="p04"><span class="num">04</span><span><strong>距离尺侧</strong>对焦钮、距离刻度与镜头锁</span></label>
+      <label class="shot"><input type="checkbox" id="p05"><span class="num">05</span><span><strong>正上方</strong>合拢的腰平取景罩与接缝</span></label>
+      <label class="shot"><input type="checkbox" id="p06"><span class="num">06</span><span><strong>底面</strong>三脚架孔与底板，扶稳再拍</span></label>
+      <label class="shot"><input type="checkbox" id="p07"><span class="num">07</span><span><strong>后上方俯拍</strong>展开取景罩，拍清对焦屏</span></label>
+      <label class="shot"><input type="checkbox" id="p08"><span class="num">08</span><span><strong>重复 04 机位</strong>伸出皮腔，保持尺子不动</span></label>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="index">02</span><h2>两支镜组</h2><span class="caption">各 3 张 · 让铭文、刻度和拨杆可辨</span></div>
+    <p>装机的直接拍，备用镜组放稳后单独拍。两支沿用相同角度，各自保留完整前板。看不清刻字时，轻移柔光或加一张特写。</p>
+    <div class="grid lenses">
+      <div>
+        <h3 class="lens-head">80 mm ƒ/2.8 <small>080</small></h3>
+        <label class="shot"><input type="checkbox" id="p09"><span class="num">09</span><span><strong>正面</strong>上下镜圈铭文与快门型号</span></label>
+        <label class="shot"><input type="checkbox" id="p10"><span class="num">10</span><span><strong>斜前方</strong>对准上弦拨杆与速度刻度</span></label>
+        <label class="shot"><input type="checkbox" id="p11"><span class="num">11</span><span><strong>另一侧</strong>光圈刻度与镜筒突出长度</span></label>
+      </div>
+      <div>
+        <h3 class="lens-head">105 mm ƒ/3.5 <small>105</small></h3>
+        <label class="shot"><input type="checkbox" id="p12"><span class="num">12</span><span><strong>正面</strong>上下镜圈铭文与快门型号</span></label>
+        <label class="shot"><input type="checkbox" id="p13"><span class="num">13</span><span><strong>斜前方</strong>拍清这支的上弦拨杆与速度挡位</span></label>
+        <label class="shot"><input type="checkbox" id="p14"><span class="num">14</span><span><strong>另一侧</strong>光圈刻度、镜筒侧面与可见拨杆</span></label>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="index">03</span><h2>动作与原声</h2><span class="caption">1 段 · 建议横拍 4K / 60 fps，正常速度</span></div>
+    <label class="shot video"><input type="checkbox" id="p15"><span class="num">15</span><span>安静处固定手机，从斜前方录 30–60 秒。拍开合取景罩、翻起放大镜、转动调焦钮让皮腔往返。<strong>确认空机且机构可正常动作时</strong>，再分别拍过片摇柄、镜头手动上弦和快门释放。每次动作间留两秒静音，别配乐或加速。</span></label>
+  </section>
+</article>
+<article class="page">
+  <div class="mast"><span>MAMIYA C3 &nbsp; / &nbsp; 6 × 6</span><span>02 &nbsp; 尺寸与归档</span></div>
+  <section class="section" id="dimensions" style="scroll-margin-top:80px">
+    <div class="sec-head"><span class="index">04</span><h2>记录真机尺寸</h2><span class="caption">毫米 · 精确到直尺可读的刻度即可</span></div>
+    <p>用塑料直尺在旁边读数。中心距可以从正面带尺照片换算。前板行程取 04 与 08 两张照片中同一前板边缘的位置差，写下实际测得的位移。</p>
+    <div class="measure">
+      <figure>
+        <svg viewBox="0 0 320 188" role="img" aria-label="正面标出 A 机身宽、B 合罩高、C 镜头中心距，侧面标出 D 前板位移和 E 或 F 下镜筒长度" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round">
+          <g>
+            <rect x="35" y="41" width="94" height="119" rx="3"/><rect x="43" y="31" width="78" height="10" rx="2"/><rect x="52" y="44" width="60" height="99" rx="2"/>
+            <path d="M35 136H23V153H35M129 136H141V153H129M56 151H108M46 41V159M118 41V159"/>
+            <circle cx="82" cy="69" r="21"/><circle cx="82" cy="69" r="16"/><circle cx="82" cy="117" r="22"/><circle cx="82" cy="117" r="16"/>
+            <rect x="174" y="41" width="62" height="119" rx="3"/><rect x="181" y="31" width="52" height="10" rx="2"/>
+            <path d="M181 41V160M236 50L241 45L246 50L251 45L256 50L261 45L266 50V137L261 142L256 137L251 142L246 137L241 142L236 137M241 45V142M251 45V142M261 45V142"/>
+            <rect x="266" y="41" width="9" height="103" rx="1"/><path d="M275 51H300V86H275M275 95H307V135H275M292 51V86M300 95V135M231 150H275V144M236 159H275V150"/>
+            <circle cx="221" cy="145" r="12"/><circle cx="221" cy="145" r="7"/>
+          </g>
+          <g stroke="#b6341d" stroke-width="1">
+            <path d="M35 34V13M129 34V13M35 18H129M32 21L38 15M126 21L132 15M40 31H10M31 160H10M15 31V160M12 34L18 28M12 163L18 157M82 69H143M82 117H143M137 69V117M134 72L140 66M134 120L140 114M77 69H87M82 64V74M77 117H87M82 112V122M236 36V14M266 36V14M236 19H266M233 22L239 16M263 22L269 16M275 161V175M307 139V175M275 170H307M272 173L278 167M304 173L310 167"/>
+            <text x="79" y="12">A</text><text x="4" y="98">B</text><text x="142" y="97">C</text><text x="248" y="13">D</text><text x="280" y="184">E/F</text>
+          </g>
+        </svg>
+        <figcaption class="fig-caption">测量位置示意 · 图示比例仅供参考</figcaption>
+      </figure>
+      <div class="fields">
+        <label class="field"><span class="num">A</span><span>机身外壳宽，不含旋钮</span><input id="width" type="text" maxlength="7" inputmode="decimal"><span class="unit">mm</span></label>
+        <label class="field"><span class="num">B</span><span>底面到合拢的取景罩顶</span><input id="height" type="text" maxlength="7" inputmode="decimal"><span class="unit">mm</span></label>
+        <label class="field"><span class="num">C</span><span>上下镜头中心距</span><input id="pitch" type="text" maxlength="7" inputmode="decimal"><span class="unit">mm</span></label>
+        <label class="field"><span class="num">D</span><span>前板行程，照片 04 → 08</span><input id="travel" type="text" maxlength="7" inputmode="decimal"><span class="unit">mm</span></label>
+        <label class="field"><span class="num">E</span><span>80 前板到下镜头前缘</span><input id="len80" type="text" maxlength="7" inputmode="decimal"><span class="unit">mm</span></label>
+        <label class="field"><span class="num">F</span><span>105 前板到下镜头前缘</span><input id="len105" type="text" maxlength="7" inputmode="decimal"><span class="unit">mm</span></label>
+      </div>
+    </div>
+    <label class="bodylens"><span>机身照片中安装的镜组</span><select id="lens"><option value="">请选择</option><option>80 mm ƒ/2.8</option><option>105 mm ƒ/3.5</option></select></label>
+    <label class="notes"><span>拍摄备注</span><input type="text" id="notes" maxlength="180" placeholder="例如快门型号、附件、未拍动作或未量尺寸"></label>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="index">05</span><h2>可选精扫</h2><span class="caption">一次只扫一种状态 · 约 108 张原片</span></div>
+    <p>要做摄影测量时，再单独拍这一组。保持 C3、镜组、摇柄、皮腔与罩盖全程不动。人绕机身走，锁定焦点和曝光，保持距离和焦段，每圈约 36 张，相邻画面重叠至少 70%。</p>
+    <div class="scan">
+      <svg viewBox="0 0 208 144" role="img" aria-label="由低到高的三圈拍摄轨迹，各约三十六张" fill="none" stroke="currentColor" stroke-width="1.2">
+        <g stroke="#b6341d" stroke-dasharray="3 4"><ellipse cx="104" cy="32" rx="93" ry="20"/><ellipse cx="104" cy="72" rx="93" ry="20"/><ellipse cx="104" cy="112" rx="93" ry="20"/></g>
+        <g fill="var(--paper)"><path d="M81 39L91 34H127L137 40V99L126 105H81Z"/><path d="M81 39H126L137 40M126 40V105M85 39V34H122V39"/><circle cx="103" cy="57" r="13"/><circle cx="103" cy="57" r="9"/><circle cx="103" cy="86" r="14"/><circle cx="103" cy="86" r="10"/></g>
+        <g stroke="#b6341d"><path d="M12 32C12 55 60 54 112 52L105 48M112 52L106 56M12 72C12 95 60 94 112 92L105 88M112 92L106 96M12 112C12 135 60 134 112 132L105 128M112 132L106 136"/></g>
+        <g fill="#b6341d" stroke="none"><circle cx="197" cy="32" r="3"/><circle cx="197" cy="72" r="3"/><circle cx="197" cy="112" r="3"/></g>
+      </svg>
+      <div>
+        <label class="shot"><input type="checkbox" id="s01"><span class="num">01</span><span><strong>平视一圈</strong>保持整台相机在画面内。</span></label>
+        <label class="shot"><input type="checkbox" id="s02"><span class="num">02</span><span><strong>斜俯一圈</strong>补顶部、肩部与旋钮上缘。</span></label>
+        <label class="shot"><input type="checkbox" id="s03"><span class="num">03</span><span><strong>低位一圈</strong>补底边、镜筒下缘和皮腔折角。</span></label>
+      </div>
+    </div>
+    <p class="tip">用 Polycam 时选 Object Mode → Photogrammetry，保留原图与导出的 glTF。玻璃、镀铬边和薄拨杆可用单独特写辅助建模。换镜、开罩或伸出皮腔后拍的照片另存一组。仅在确认空机时补拍片仓。</p>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="index">06</span><h2>归档与交付</h2></div>
+    <div class="delivery">
+      <p>按编号和焦距命名，保留原扩展名。可用 <code>01_body_front.HEIC</code>、<code>09_080_front.HEIC</code>、<code>12_105_front.HEIC</code>、<code>15_080_action.MOV</code>，视频按实际镜组改名。</p>
+      <p>精扫原图放入独立文件夹，例如 <code>scan_080_closed/</code>，保留拍摄顺序。导出本页记录，和照片、原声视频一起打包。公开展示前可在副本中遮去序列号。</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <span>参考资料</span>
+    <a href="https://www.butkus.org/chinon/mamiya/mamiya_c3/mamiya_c3.htm" target="_blank" rel="noopener">C3 原版说明书存档</a>
+    <a href="https://developer.apple.com/documentation/realitykit/capturing-photographs-for-realitykit-object-capture" target="_blank" rel="noopener">Apple 拍摄指南</a>
+    <a href="https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode" target="_blank" rel="noopener">Polycam 物体模式</a>
+  </footer>
+</article>
+<div class="actions"><button id="download" type="button">导出采集记录 .txt</button><button id="clear" type="button">清空本页记录</button><span role="status" id="feedback"></span></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  const key='mamiya-c3-reference-checklist-v1';
+  const get=id=>document.getElementById(id);
+  const fields=Array.from(document.querySelectorAll('input,select'));
+  const first=fields.filter(f=>/^p\d\d$/.test(f.id));
+  const extra=fields.filter(f=>/^s\d\d$/.test(f.id));
+  const measurements=Array.from(document.querySelectorAll('.field input'));
+  const ticked=group=>group.filter(f=>f.checked).length;
+  function warn(){get('save-note').textContent='当前窗口无法保存进度。关闭前请导出记录，或用浏览器打开此页。'}
+  function refresh(){
+    const total=ticked(first);
+    get('progress').textContent='首轮 '+String(total).padStart(2,'0')+' / '+first.length;
+    get('bar').style.width=total/first.length*100+'%';
+  }
+  function save(){
+    const record={};
+    fields.forEach(f=>record[f.id]=f.type==='checkbox'?f.checked:f.value);
+    try{localStorage.setItem(key,JSON.stringify(record))}catch(e){warn()}
+    refresh();
+  }
+  try{
+    const old=JSON.parse(localStorage.getItem(key)||'{}');
+    fields.forEach(f=>{
+      if(f.type==='checkbox')f.checked=old[f.id]===true;
+      else if(typeof old[f.id]==='string')f.value=old[f.id];
+    });
+    save();
+  }catch(e){warn()}
+  refresh();
+  fields.forEach(f=>f.addEventListener(f.type==='checkbox'||f.tagName==='SELECT'?'change':'input',save));
+  const name=f=>f.closest('label').innerText.replace(/\s+/g,' ').trim();
+  const row=f=>{const label=f.closest('label');const text=label.lastElementChild.cloneNode(true);if(f.id!=='p15')text.querySelectorAll('strong').forEach(b=>b.append('　'));return (f.checked?'[✓] ':'[ ] ')+label.querySelector('.num').textContent+'　'+text.textContent.trim()};
+  function send(){
+    const lines=['MAMIYA C3 · 实机采集记录',new Date().toLocaleDateString('zh-CN'),'机身镜组　'+(get('lens').value||'未记录'),'','首轮影像　'+ticked(first)+' / '+first.length];
+    first.forEach(f=>{if(f.id==='p09')lines.push('','80 mm ƒ/2.8');if(f.id==='p12')lines.push('','105 mm ƒ/3.5');if(f.id==='p15')lines.push('','动作与原声');lines.push(row(f))});
+    lines.push('','尺寸');
+    measurements.forEach(f=>lines.push(name(f).replace(/\s*mm$/,'')+'　'+(f.value.trim()?f.value.trim()+' mm':'未记录')));
+    lines.push('','拍摄备注　'+(get('notes').value||'无'),'','可选精扫　'+ticked(extra)+' / '+extra.length,...extra.map(row));
+    const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='Mamiya_C3_采集记录.txt';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    get('feedback').textContent='下载内容仅含勾选、尺寸和备注。';
+  }
+  get('export').addEventListener('click',send);
+  get('download').addEventListener('click',send);
+  get('print').addEventListener('click',()=>window.print());
+  get('clear').addEventListener('click',()=>{
+    if(!window.confirm('清空本页的勾选、尺寸和备注？照片和已下载的文件不会受影响。'))return;
+    fields.forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value=''});
+    save();get('feedback').textContent='已清空本页记录。';
+  });
+})();
+</script>
+</body>
+</html>
