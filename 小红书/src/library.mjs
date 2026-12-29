@@ -1,5 +1,5 @@
 import {t,code} from './words.mjs'
-import {pad,speedText,evText} from '../../e100.mjs'
+import {pad,speedText,evText} from '../../src/film/e100.mjs'
 import {saveImage} from './host.mjs'
 import {surface} from './film.mjs'
 import {compareButton} from './compare.mjs'

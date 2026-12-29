@@ -1,39 +1,17 @@
-# This working directory also holds the owner's photographic references.
-# Publish source, the runtime assets and selected documentation only.
+# This directory can also hold local scans, deployment files and exports.
+# At the root, publish only the source tree and package metadata.
 /*
 !/.gitignore
 !/LICENSE
 !/README.md
 !/README.en.md
-!/THIRD_PARTY.md
-!/使用说明.md
-!/E100.md
-!/建模与验证.md
-!/结构核对.md
-!/实机采集清单.html
 !/package.json
 !/package-lock.json
-!/*.mjs
-!/template.html
-!/site.css
-!/shooting.css
-!/style.css
-!/clipper-notice.txt
-!/fflate-notice.txt
-!/field/
-/field/*
-!/field/*.webp
-!/field/gazania.bin
-!/audio/
-/audio/*
-!/audio/*.mp3
-!/audio/cues.mjs
-!/previews/
-/previews/*
-!/previews/C3-share.jpg
-!/previews/E100-bracket.png
-!/previews/E100-focus.png
-!/previews/site-camera.png
+!/src/
+!/scripts/
+!/tests/
+!/docs/
+!/assets/
 !/小红书/
 /小红书/*
 !/小红书/build.mjs

@@ -75,7 +75,7 @@ for(const [id,name] of [['17','iPhone 17 Pro Max · iOS 26.2'],['13','iPhone 13 
   summary.devices.push(record)
 }
 summary.examples=pair.map(r=>r.dir)
-const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
 try{
   const page=await browser.newPage({viewport:{width:1320,height:1160},deviceScaleFactor:1})
   await page.setContent(`<!doctype html><html lang="zh-CN"><meta charset="utf-8">

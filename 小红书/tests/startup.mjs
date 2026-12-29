@@ -8,7 +8,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 
 const wk=process.env.WK==='1'
 const engine=wk?'webkit':'chrome'
-const browser=wk?await webkit.launch():await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',ignoreDefaultArgs:['--enable-unsafe-swiftshader'],args:['--enable-gpu']})
+const browser=wk?await webkit.launch():await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',ignoreDefaultArgs:['--enable-unsafe-swiftshader'],args:['--enable-gpu']})
 const uri=pathToFileURL(resolve('preview/index.html')).href
 const dest=resolve(process.env.XR||'.test-output','startup-'+engine)
 const options={hasTouch:true,isMobile:true,deviceScaleFactor:3,viewport:{width:390,height:844}}

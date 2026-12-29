@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const root=fileURLToPath(new URL('../../field/',import.meta.url))
+const root=fileURLToPath(new URL('../../assets/field/',import.meta.url))
 const fields=['pier-east','pier-west','bay-blue','bay-gold','street','pond','arcade','pier-night','wool']
 const horizon=[-32,-32,-32,-32,300,-32,-306,-332,262]
 const gain=[1,1.3,1.18,1.22,1.12,1.04,1.22,1.36,1.24]

@@ -1,4 +1,4 @@
-import {registerLessons} from '../../lesson-languages.mjs'
+import {registerLessons} from '../../src/i18n/lesson-languages.mjs'
 const book=new Map()
 registerLessons((zh,en,ja)=>book.set(zh,[zh,en,ja]))
 const words={

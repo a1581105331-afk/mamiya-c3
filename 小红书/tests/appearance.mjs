@@ -5,11 +5,11 @@ import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {mkdirSync,writeFileSync} from 'node:fs'
-import {chapters} from '../../lessons.mjs'
+import {chapters} from '../../src/guide/lessons.mjs'
 
 const wk=process.env.WK==='1'
 const engine=wk?'webkit':'chrome'
-const browser=wk?await webkit.launch():await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',ignoreDefaultArgs:['--enable-unsafe-swiftshader'],args:['--enable-gpu']})
+const browser=wk?await webkit.launch():await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',ignoreDefaultArgs:['--enable-unsafe-swiftshader'],args:['--enable-gpu']})
 const dest=resolve(process.env.XR||'.test-output','appearance-'+engine)
 const errors=[],report=[],prior=process.env.REFERENCE
 mkdirSync(dest,{recursive:true})

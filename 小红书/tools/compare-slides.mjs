@@ -17,7 +17,7 @@ const root=mkdtempSync(join(tmpdir(),'c3-slides-'))
 const scenes=['pier-east','street','pond','wool','bay-gold']
 const sources=scenes.map(name=>execFileSync('cwebp',['-quiet','-lossless','-m','1','-o','-','--','-'],
   {input:projectField(name,1080),maxBuffer:7<<20}))
-const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
 async function plates(name,quick){
   const folder=join(root,quick?'new':'old')
   mkdirSync(folder)

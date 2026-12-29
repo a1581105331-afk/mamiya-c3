@@ -1,4 +1,4 @@
-import {toneTable} from '../../positive.mjs'
+import {toneTable} from '../../src/film/positive.mjs'
 import {slideTable} from '../tools/slide-table.mjs'
 
 // A 17³ viewer fits in 14.4 KiB before packing. The release includes its

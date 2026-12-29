@@ -1,4 +1,4 @@
-import {speeds,stops,asaValues} from '../../mechanics.mjs'
+import {speeds,stops,asaValues} from '../../src/camera/mechanics.mjs'
 import {t} from './words.mjs'
 
 // Indexed stops only. Bulb requires a separate press-and-hold gesture.

@@ -1,7 +1,7 @@
-import {chapters,doStep,practiceCamera} from '../../lessons.mjs'
-import {CameraC3} from '../../mechanics.mjs'
+import {chapters,doStep,practiceCamera} from '../../src/guide/lessons.mjs'
+import {CameraC3} from '../../src/camera/mechanics.mjs'
 import {t,code} from './words.mjs'
-import {pad,releaseBlock} from '../../e100.mjs'
+import {pad,releaseBlock} from '../../src/film/e100.mjs'
 import {controlsSheet,nextStop,reading,values} from './part-controls.mjs'
 const $=id=>document.getElementById(id)
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}

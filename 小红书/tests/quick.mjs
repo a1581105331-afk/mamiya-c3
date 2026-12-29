@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 
 const wk=process.env.WK==='1'
-const browser=wk?await webkit.launch():await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
+const browser=wk?await webkit.launch():await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
 try{
   const p=await browser.newPage({viewport:{width:375,height:812},deviceScaleFactor:2,isMobile:true,hasTouch:true})
   const errors=[]

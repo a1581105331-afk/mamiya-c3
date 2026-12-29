@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 const hero=readFileSync('preview/index.html','utf8').match(/id="hero" src="([^"]+)"/)[1]
 const out=await build({stdin:{resolveDir:resolve('.'),contents:`
  import {attach} from './src/studio.mjs'
- import {CameraC3} from '../mechanics.mjs'
+ import {CameraC3} from '../src/camera/mechanics.mjs'
  window.cover=async src=>{
    const picture=new Image()
    picture.src=src

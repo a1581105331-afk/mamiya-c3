@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 const wk=process.env.WK==='1'
-const browser=wk?await webkit.launch():await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
+const browser=wk?await webkit.launch():await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'})
 const out=resolve(process.env.XR||'.test-output',wk?'wk-matrix':'chrome-matrix')
 mkdirSync(out,{recursive:true})
 const devices=[

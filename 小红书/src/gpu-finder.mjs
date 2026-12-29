@@ -1,4 +1,4 @@
-import {toneTable} from '../../positive.mjs'
+import {toneTable} from '../../src/film/positive.mjs'
 import {viewerCube} from './slide.mjs'
 import {framing} from './film.mjs'
 

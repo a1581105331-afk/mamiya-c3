@@ -1,6 +1,6 @@
 import {build} from 'esbuild'
 import {readFileSync as read,mkdirSync,writeFileSync} from 'node:fs'
-import {cues} from '../audio/cues.mjs'
+import {cues} from '../src/audio/cues.mjs'
 import {slideTable} from './tools/slide-table.mjs'
 import {resolve,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -12,7 +12,7 @@ const root=resolve(here,'..')
 const source=name=>resolve(here,'src',name)
 const stage=resolve(here,'preview')
 const bytes=str=>Buffer.from(str)
-const notices='/*!\n'+['node_modules/three/LICENSE','clipper-notice.txt'].map(p=>read(resolve(root,p),'utf8')).join('\n')+'*/'
+const notices='/*!\n'+['node_modules/three/LICENSE','docs/licenses/clipper-notice.txt'].map(p=>read(resolve(root,p),'utf8')).join('\n')+'*/'
 // Both hosts use the same camera, E100 processing, audio and model. Building
 // the website never writes to the approved mini tool or its preview directory.
 export async function mobileFiles(web=false){
@@ -36,7 +36,7 @@ export async function mobileFiles(web=false){
   for(const name of Object.keys(cues)){
     if(['gear','release','close'].includes(name))continue
     const path='audio/'+name+'.mp3'
-    emit(path,read(resolve(root,path)))
+    emit(path,read(resolve(root,'assets',path)))
   }
   // An ungraded source. The live proof and the saved frame each go through
   // E-6 once. Embed this small WebP for the local WebKit canvas texture.

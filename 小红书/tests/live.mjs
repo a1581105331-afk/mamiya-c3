@@ -3,12 +3,12 @@ import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {develop} from '../src/slide.mjs'
-import {meter} from '../../e100.mjs'
+import {meter} from '../../src/film/e100.mjs'
 import {reference} from '../src/film.mjs'
 
 const wk=process.env.WK==='1'
 const browser=wk?await webkit.launch():await chromium.launch({
-  executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   args:['--enable-gpu','--enable-unsafe-swiftshader']
 })
 try{

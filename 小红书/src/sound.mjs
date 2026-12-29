@@ -1,4 +1,4 @@
-import {cueFor} from '../../mechanical-sound.mjs'
+import {cueFor} from '../../src/audio/mechanical-sound.mjs'
 
 // Local media only. Keep one inline player so an iOS WebView can reuse
 // the user's gesture and interrupt the preceding action without overlap.

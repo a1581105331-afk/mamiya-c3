@@ -3,7 +3,7 @@
 // input. Never normalise the exposure to the user's spot or shutter setting.
 import {develop,projectSlide} from './slide.mjs'
 import {cleanFinder} from './finder.mjs'
-import {clamp, meter} from '../../e100.mjs'
+import {clamp, meter} from '../../src/film/e100.mjs'
 
 export const reference = Math.log2(5.6 * 5.6 * 125)
 const rgb = new Float32Array(256)

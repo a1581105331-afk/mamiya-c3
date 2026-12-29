@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {mkdirSync} from 'node:fs'
 const wk=process.env.WK==='1'
-const browser=wk?await webkit.launch():await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+const browser=wk?await webkit.launch():await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   ignoreDefaultArgs:['--enable-unsafe-swiftshader'],args:['--enable-gpu','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
 const name=(wk?'webkit':'chrome')
 const dest=resolve(process.env.XR||'.test-output',name)

@@ -1,6 +1,6 @@
 // The D55 capture / D50 transmission model is shared with the desktop
 // camera. Bake the phone display rendering once, outside the WebView.
-import {lightTable} from '../../positive.mjs'
+import {lightTable} from '../../src/film/positive.mjs'
 
 function ramp(a,b,v){
   const t=Math.min(1,Math.max(0,(v-a)/(b-a)))

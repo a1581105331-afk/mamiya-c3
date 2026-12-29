@@ -1,11 +1,11 @@
 // This entry is requested only from the 3D body or guide. It has no
 // reference to the phone's video element or the user's photographs.
 import * as T from 'three'
-import {buildModelStages,studio,windTime} from '../../model.mjs'
-import {filmTimes} from '../../film.mjs'
-import {parkedStandard} from '../../dimensions.mjs'
-import {contactShadows} from '../../contact-shadows.mjs'
-import {makeAccessories} from '../../accessories.mjs'
+import {buildModelStages,studio,windTime} from '../../src/camera/model.mjs'
+import {filmTimes} from '../../src/camera/transport/film.mjs'
+import {parkedStandard} from '../../src/camera/dimensions.mjs'
+import {contactShadows} from '../../src/render/contact-shadows.mjs'
+import {makeAccessories} from '../../src/camera/accessories.mjs'
 import {modelTouch} from './model-touch.mjs'
 const PI=Math.PI, clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const poses={

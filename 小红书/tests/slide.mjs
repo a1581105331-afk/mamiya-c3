@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {slideTable} from '../tools/slide-table.mjs'
 import {develop,falloff,projectSlide} from '../src/slide.mjs'
 import {blankSlide,sample} from '../src/film.mjs'
-import {toneTable} from '../../positive.mjs'
+import {toneTable} from '../../src/film/positive.mjs'
 
 const state={lens:80,aperture:5.6}
 const patch=(v,ev=0)=>{
