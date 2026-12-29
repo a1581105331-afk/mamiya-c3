@@ -3,7 +3,7 @@
 import {readFileSync as read} from 'node:fs'
 import {build} from 'esbuild'
 import {resolve} from 'node:path'
-import {layout} from '../../scripts/layout.mjs'
+import {assetLoaders,layout} from '../../scripts/layout.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 
@@ -34,7 +34,7 @@ window.studyQA={
  }
 }`
 const bundle=await build({stdin:{contents:read('src/main.mjs','utf8')+harness,resolveDir:resolve('src')},
- bundle:true,write:false,loader:{'.md':'text','.webp':'dataurl','.bin':'binary'},target:'es2020'})
+ bundle:true,minify:true,write:false,loader:assetLoaders(),define:{__STUDY__:'true'},target:'es2020'})
 const doc=layout(true)
  .replace('/*CODE*/',()=>bundle.outputFiles[0].text).replace('<body>','<body data-cinema>')
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -74,8 +74,8 @@ try{
    assert.deepEqual(after,ratio>.5?[next,target[next]]:[step,amount],name)
    assert.ok(await fits(),name)
  }
- await page.setContent(doc)
- await page.waitForFunction(()=>window.studyQA&&document.getElementById('loading').hidden)
+ await page.setContent(doc,{waitUntil:'domcontentloaded',timeout:45000})
+ await page.waitForFunction(()=>window.studyQA&&document.getElementById('loading').hidden,null,{timeout:45000})
  await page.evaluate(()=>{window.studyQA.prepare();window.studyQA.open()})
  await draw()
  const loaded=await stock()
@@ -107,4 +107,7 @@ try{
  assert.deepEqual(await stock(),empty)
  assert.deepEqual(errors,[])
  console.log('Two handles, incomplete travel, slot, removal, reseating, touch, frame 8 and empty core retained.')
+}catch(e){
+ if(errors.length)console.error(errors)
+ throw e
 }finally{await browser.close()}

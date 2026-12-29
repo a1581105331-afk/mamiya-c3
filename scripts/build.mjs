@@ -3,14 +3,14 @@ import path from 'node:path'
 import {brotliCompressSync,gzipSync,constants} from 'node:zlib'
 import {build} from 'esbuild'
 import {createHash} from 'node:crypto'
-import {layout} from './layout.mjs'
+import {assetLoaders,layout} from './layout.mjs'
 const read=file=>fs.readFileSync(file,'utf8')
 const notices='/*!\n'+['node_modules/three/LICENSE','docs/licenses/clipper-notice.txt','docs/licenses/fflate-notice.txt',
   'node_modules/three-mesh-bvh/LICENSE'].map(read).join('\n')+'*/'
 const study=process.argv.includes('--study')
 const web=process.argv.includes('--web')
 if(study&&web)throw new Error('The engineering fixtures must stay offline')
-const common={entryPoints:['src/main.mjs'],bundle:true,loader:{'.md':'text','.webp':web?'file':'dataurl','.bin':'binary','.mp3':web?'file':'dataurl'},
+const common={entryPoints:['src/main.mjs'],bundle:true,loader:assetLoaders(web),
   define:{__STUDY__:String(study)},minify:true,target:'es2020',legalComments:'none',banner:{js:notices}}
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,8).toUpperCase()
 const entry=study?'':read('src/first-view.mjs')

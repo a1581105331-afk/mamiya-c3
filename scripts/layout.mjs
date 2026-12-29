@@ -1,5 +1,11 @@
 import {readFileSync} from 'node:fs'
 
+// Use the same embedded media for offline pages and their browser tests.
+export function assetLoaders(web=false){
+ const media=web?'file':'dataurl'
+ return {'.md':'text','.webp':media,'.bin':'binary','.mp3':media}
+}
+
 export function layout(study=false,web=false){
  const read=path=>readFileSync(new URL('../src/ui/'+path,import.meta.url),'utf8')
  const html=read('template.html').replace(/<!--(site|study)-->([\s\S]*?)<!--\/\1-->/g,
